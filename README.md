@@ -1,0 +1,1 @@
+# Yapay-Zeka-ile-Etik-al-ma-Rehberi
