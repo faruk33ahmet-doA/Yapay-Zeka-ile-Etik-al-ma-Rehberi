@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Fluency: Framework & Foundations — Proje Kanıtı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #c84b2f;
+    --accent2: #2d6a4f;
+    --gold: #b8860b;
+    --muted: #7a7065;
+    --border: #c8bfb0;
+    --mono-bg: #1a1a1a;
+    --mono-text: #e8e0d0;
+    --mono-green: #4ade80;
+    --mono-amber: #fbbf24;
+    --mono-blue: #60a5fa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 2px solid var(--ink);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+  }
+
+  .anthropic-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  .cert-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .header-main {
+    padding: 56px 48px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+
+  .cert-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cert-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 5vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-meta {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+
+  .meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .meta-item strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Big decorative number */
+  .big-number {
+    position: absolute;
+    right: 48px;
+    bottom: -20px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 180px;
+    color: var(--cream);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+    border-bottom: none;
+  }
+
+  /* INTRO */
+  .intro-strip {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .intro-strip p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #c8bfb0;
+    max-width: 700px;
+    font-weight: 400;
+  }
+
+  .intro-strip p strong {
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .marquee-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    padding: 0 48px 80px;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--ink);
+  }
+
+  .section-tag {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid var(--accent2);
+    padding: 4px 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* PROMPT-RESULT CARDS */
+  .scenario {
+    margin-bottom: 48px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+  }
+
+  .scenario:hover {
+    box-shadow: 0 6px 32px rgba(0,0,0,0.09);
+  }
+
+  .scenario-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--ink);
+    padding: 5px 12px;
+    border-bottom-right-radius: 4px;
+  }
+
+  .prompt-block {
+    background: var(--mono-bg);
+    padding: 40px 28px 28px;
+    position: relative;
+  }
+
+  .prompt-header {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mono-amber);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .prompt-header::before {
+    content: '▶';
+    font-size: 8px;
+  }
+
+  .prompt-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 13.5px;
+    color: var(--mono-text);
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .prompt-text .highlight {
+    color: var(--mono-green);
+  }
+
+  .prompt-text .quote {
+    color: var(--mono-blue);
+    font-style: italic;
+  }
+
+  .result-block {
+    padding: 28px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .result-header {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .result-header::before {
+    content: '◆';
+    font-size: 8px;
+  }
+
+  .result-content {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #2a2a2a;
+  }
+
+  .result-content p { margin-bottom: 12px; }
+  .result-content p:last-child { margin-bottom: 0; }
+
+  .result-content strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .result-content .tag {
+    display: inline-block;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink);
+    margin: 2px 3px;
+  }
+
+  /* FRAMEWORK VISUAL */
+  .framework-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 40px 0;
+  }
+
+  .fw-cell {
+    background: var(--paper);
+    padding: 28px 24px;
+    position: relative;
+  }
+
+  .fw-cell:hover {
+    background: var(--cream);
+  }
+
+  .fw-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .fw-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .fw-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .fw-num {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--border);
+  }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 16px 0;
+  }
+
+  .compare-table th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .compare-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .compare-table tr:nth-child(even) td {
+    background: var(--cream);
+  }
+
+  .compare-table .yes { color: var(--accent2); font-weight: 600; }
+  .compare-table .no { color: var(--accent); font-weight: 600; }
+  .compare-table .part { color: var(--gold); font-weight: 600; }
+
+  /* PILLAR BOXES */
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 16px 0;
+  }
+
+  .pillar {
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 3px;
+    background: var(--cream);
+  }
+
+  .pillar-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .pillar h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .pillar p {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* PROMPT ANATOMY */
+  .anatomy {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .anatomy-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .anatomy-row:last-child {
+    border-bottom: none;
+  }
+
+  .anatomy-label {
+    width: 140px;
+    flex-shrink: 0;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .anatomy-content {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .anatomy-content em {
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* FLUENCY SCALE */
+  .scale {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+
+  .scale-step {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .scale-step:last-child { border-right: none; }
+
+  .scale-step:nth-child(1) { background: #fff5f5; }
+  .scale-step:nth-child(2) { background: #fff8e8; }
+  .scale-step:nth-child(3) { background: #f0fff4; }
+  .scale-step:nth-child(4) { background: #eff6ff; }
+  .scale-step:nth-child(5) { background: #fdf4ff; }
+
+  .scale-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--ink);
+  }
+
+  .scale-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .scale-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--paper);
+  }
+
+  .footer-brand span {
+    color: var(--accent);
+  }
+
+  .footer-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #7a7065;
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  .verify-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 12px 20px;
+  }
+
+  .verify-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .verify-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #c8bfb0;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  .verify-text strong {
+    color: var(--paper);
+    display: block;
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  /* HIGHLIGHT QUOTE */
+  .pull-quote {
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    background: var(--cream);
+    margin: 16px 0;
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* LIST */
+  .styled-list {
+    list-style: none;
+    margin: 12px 0;
+  }
+
+  .styled-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #2a2a2a;
+  }
+
+  .styled-list li:last-child { border-bottom: none; }
+
+  .styled-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 0;
+    padding-top: 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    .header-main { grid-template-columns: 1fr; padding: 32px 24px; }
+    .main { padding: 0 24px 60px; }
+    .header-top { padding: 16px 24px; }
+    .framework-grid { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .scale { flex-direction: column; }
+    .footer { flex-direction: column; gap: 20px; text-align: center; }
+    .big-number { display: none; }
+    .intro-strip { flex-direction: column; gap: 16px; padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <div class="anthropic-badge">
+      <span class="badge-dot"></span>
+      Anthropic Academy — Proje Kanıtı
+    </div>
+    <span class="cert-number">Sertifika No. 02 / 13</span>
+  </div>
+
+  <div class="header-main" style="position:relative; z-index:1;">
+    <div>
+      <div class="cert-label">Tamamlanan Sertifika</div>
+      <h1>AI Fluency:<br><em>Framework</em> &<br>Foundations</h1>
+    </div>
+    <div class="header-meta">
+      <span class="meta-item"><strong>Platform</strong><br>Anthropic Academy</span>
+      <span class="meta-item"><strong>Dil</strong><br>Türkçe Proje Kanıtı</span>
+      <span class="meta-item"><strong>Yıl</strong><br>2025</span>
+    </div>
+  </div>
+  <div class="big-number">02</div>
+</header>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <p>
+    Bu sayfa, <strong>AI Fluency: Framework & Foundations</strong> sertifikasının kazandırdığı bilgi ve becerilerin pratik uygulamalarını içermektedir. Her senaryo, gerçek dünya bağlamında prompt mühendisliği, AI düşünce modelleri ve temel kavramsal çerçevelerin nasıl kullanıldığını göstermektedir.
+  </p>
+  <div class="marquee-text">Prompt · Model · Çıktı · Değerlendirme · İterasyon</div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- SECTION 1 -->
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">AI Fluency Nedir? — Kavramsal Çerçeve</h2>
+    <span class="section-tag">Teori</span>
+  </div>
+
+  <!-- Framework Visual -->
+  <div class="framework-grid">
+    <div class="fw-cell">
+      <span class="fw-icon">🧠</span>
+      <div class="fw-num">01</div>
+      <div class="fw-title">Anlama</div>
+      <div class="fw-desc">AI modellerinin nasıl çalıştığını, sınırlarını ve güçlü yönlerini kavramak. Teknik derinlik değil, kavramsal netlik.</div>
+    </div>
+    <div class="fw-cell">
+      <span class="fw-icon">🗣️</span>
+      <div class="fw-num">02</div>
+      <div class="fw-title">İletişim</div>
+      <div class="fw-desc">Modelle etkili konuşmayı öğrenmek: prompt yapısı, bağlam verme, yeniden yönlendirme teknikleri.</div>
+    </div>
+    <div class="fw-cell">
+      <span class="fw-icon">⚖️</span>
+      <div class="fw-num">03</div>
+      <div class="fw-title">Değerlendirme</div>
+      <div class="fw-desc">Çıktıların kalitesini, doğruluğunu ve uygunluğunu kritik bir gözle analiz edebilmek.</div>
+    </div>
+    <div class="fw-cell">
+      <span class="fw-icon">🔁</span>
+      <div class="fw-num">04</div>
+      <div class="fw-title">İterasyon</div>
+      <div class="fw-desc">Sonuçları geliştirmek için sistematik bir döngü kurma: dene, ölç, düzenle, tekrarla.</div>
+    </div>
+    <div class="fw-cell">
+      <span class="fw-icon">🧭</span>
+      <div class="fw-num">05</div>
+      <div class="fw-title">Etik Çerçeve</div>
+      <div class="fw-desc">Kullanım kararlarını değerler, şeffaflık ve sorumluluk üzerine inşa etmek.</div>
+    </div>
+    <div class="fw-cell">
+      <span class="fw-icon">🚀</span>
+      <div class="fw-num">06</div>
+      <div class="fw-title">Uygulama</div>
+      <div class="fw-desc">Gerçek bağlamlarda AI'yi bir araç olarak verimli ve bilinçli şekilde kullanmak.</div>
+    </div>
+  </div>
+
+  <!-- SCENARIO 1 -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Senaryo 01</div><div class="divider-line"></div></div>
+
+  <div class="scenario" style="margin-top:28px;">
+    <div class="scenario-label">Prompt + Sonuç</div>
+    <div class="prompt-block">
+      <div class="prompt-header">Kullanıcı Promptu</div>
+      <div class="prompt-text"><span class="highlight">AI Fluency'yi</span> hiç teknik bilgisi olmayan bir <span class="quote">pazarlama direktörüne</span> açıkla. Günlük iş hayatından 3 somut örnek ver. Kısa tut — maksimum 150 kelime.</div>
+    </div>
+    <div class="result-block">
+      <div class="result-header">Claude'un Yanıtı</div>
+      <div class="result-content">
+        <p><strong>AI Fluency</strong>, bir dili akıcı konuşmak gibi düşünülebilir — sadece araçları kullanmak değil, onlarla etkili iletişim kurmak.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-icon">📊</div>
+            <h4>Kampanya Analizi</h4>
+            <p>Yüzlerce müşteri yorumunu saniyeler içinde analiz edip ortak temaları çıkarma — AI olmadan saatler alırdı.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">✍️</div>
+            <h4>İçerik Üretimi</h4>
+            <p>5 farklı hedef kitle için ayrı e-posta taslakları hazırlatma — marka sesi tutarlı kalarak.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🔍</div>
+            <h4>Rakip Araştırma</h4>
+            <p>Pazar trendlerini, rakip konumlanmalarını ve boşlukları hızlıca sentezleme — stratejik kararları hızlandırma.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🎯</div>
+            <h4>Sunum Hazırlama</h4>
+            <p>Ham verileri yönetim kurulu için anlamlı, görsel bir anlatıya dönüştürme talebi.</p>
+          </div>
+        </div>
+        <p>AI Fluency'nin özü şu: <strong>ne istediğini netleştirebilmek ve sonucu değerlendirebilmek.</strong> Teknik bilgi değil, düşünce netliği gerektirir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-header" style="margin-top:56px;">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Prompt Anatomisi — Yapı ve Bileşenler</h2>
+    <span class="section-tag">Pratik</span>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">Prompt + Sonuç</div>
+    <div class="prompt-block">
+      <div class="prompt-header">Kullanıcı Promptu</div>
+      <div class="prompt-text">Zayıf bir promptu güçlü bir prompta dönüştür. <span class="highlight">Orijinal prompt:</span> <span class="quote">"bana bir e-posta yaz"</span>
+
+Adım adım anatomisini göster, her bileşenin ne işe yaradığını açıkla.</div>
+    </div>
+    <div class="result-block">
+      <div class="result-header">Claude'un Yanıtı</div>
+      <div class="result-content">
+        <div class="anatomy">
+          <div class="anatomy-row">
+            <div class="anatomy-label">ROL</div>
+            <div class="anatomy-content">Sen deneyimli bir B2B satış yazarısın, kurumsal tona hakimsin. → <em>Modelin bakış açısını belirler</em></div>
+          </div>
+          <div class="anatomy-row">
+            <div class="anatomy-label">BAĞLAM</div>
+            <div class="anatomy-content">Alıcı: Orta ölçekli bir üretim firmasının IT Müdürü. Sorun: Eski ERP sistemi verimsizliğe yol açıyor. → <em>Model neyi bileceğini anlar</em></div>
+          </div>
+          <div class="anatomy-row">
+            <div class="anatomy-label">GÖREV</div>
+            <div class="anatomy-content">Yazılım çözümümüzü tanıtan, aciliyet hissi yaratan ama baskıcı olmayan bir outreach e-postası yaz. → <em>Net istekte bulunulur</em></div>
+          </div>
+          <div class="anatomy-row">
+            <div class="anatomy-label">KISITLAR</div>
+            <div class="anatomy-content">150-180 kelime. Konu satırı dahil. Şablona benzememesin — kişiselleştirilmiş hissettirmeli. → <em>Çıktının sınırları çizilir</em></div>
+          </div>
+          <div class="anatomy-row">
+            <div class="anatomy-label">FORMAT</div>
+            <div class="anatomy-content">Konu Satırı / Selamlama / 3 paragraf / CTA / İmza yapısında ver. → <em>İstenen yapı önceden tanımlanır</em></div>
+          </div>
+        </div>
+        <div class="pull-quote">"İyi bir prompt, modele ne istediğini söylemez — modelin ne düşünmesi gerektiğini söyler."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-header" style="margin-top:56px;">
+    <span class="section-num">03</span>
+    <h2 class="section-title">AI Modelleri Karşılaştırması — Hangi Durumda Ne Kullanılır?</h2>
+    <span class="section-tag">Analiz</span>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">Prompt + Sonuç</div>
+    <div class="prompt-block">
+      <div class="prompt-header">Kullanıcı Promptu</div>
+      <div class="prompt-text">Bir startup CTO'su olarak günlük iş süreçlerimde <span class="highlight">Claude Haiku, Sonnet ve Opus</span> modellerini hangi durumda kullanmalıyım? <span class="quote">Maliyet, hız ve kalite üçgenini</span> dikkate alan bir karar matrisi hazırla.</div>
+    </div>
+    <div class="result-block">
+      <div class="result-header">Claude'un Yanıtı</div>
+      <div class="result-content">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Kullanım Durumu</th>
+              <th>Haiku ⚡</th>
+              <th>Sonnet ⚖️</th>
+              <th>Opus 🧠</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Müşteri destek sınıflandırma</td>
+              <td class="yes">✓ İdeal</td>
+              <td class="part">△ Fazla güçlü</td>
+              <td class="no">✗ Aşırı maliyet</td>
+            </tr>
+            <tr>
+              <td>Kod review & debug</td>
+              <td class="no">✗ Yetersiz</td>
+              <td class="yes">✓ İdeal</td>
+              <td class="part">△ Kritik projeler için</td>
+            </tr>
+            <tr>
+              <td>Strateji belgesi yazımı</td>
+              <td class="no">✗ Yetersiz</td>
+              <td class="part">△ Kabul edilebilir</td>
+              <td class="yes">✓ İdeal</td>
+            </tr>
+            <tr>
+              <td>Yüksek hacimli veri etiketi</td>
+              <td class="yes">✓ İdeal</td>
+              <td class="no">✗ Pahalı</td>
+              <td class="no">✗ Çok pahalı</td>
+            </tr>
+            <tr>
+              <td>Çok adımlı akıl yürütme</td>
+              <td class="no">✗ Yetersiz</td>
+              <td class="part">△ Çoğu durumda yeterli</td>
+              <td class="yes">✓ İdeal</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><strong>Temel ilke:</strong> Görevi <em>karmaşıklık skoru</em>na göre sınıflandır. Rutin = Haiku, Dengeli = Sonnet, Kritik/Karmaşık = Opus. Hibrit mimari ile toplam maliyeti %60'a kadar düşürebilirsiniz.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-header" style="margin-top:56px;">
+    <span class="section-num">04</span>
+    <h2 class="section-title">AI Fluency Yetkinlik Seviyeleri</h2>
+    <span class="section-tag">Değerlendirme</span>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">Prompt + Sonuç</div>
+    <div class="prompt-block">
+      <div class="prompt-header">Kullanıcı Promptu</div>
+      <div class="prompt-text">Kurumsal bir L&D programı için <span class="highlight">AI Fluency yetkinlik çerçevesi</span> oluştur. 5 seviyeli bir model tasarla — her seviyede gözlemlenebilir davranışlar ve ölçüm kriterleri olsun. <span class="quote">İK departmanımız değerlendirme rubriği olarak kullanacak.</span></div>
+    </div>
+    <div class="result-block">
+      <div class="result-header">Claude'un Yanıtı</div>
+      <div class="result-content">
+        <div class="scale">
+          <div class="scale-step">
+            <div class="scale-num">L1</div>
+            <div class="scale-name">Farkındalık</div>
+            <div class="scale-desc">AI araçlarından haberdar, temel terminolojiyi biliyor, henüz bağımsız kullanamıyor</div>
+          </div>
+          <div class="scale-step">
+            <div class="scale-num">L2</div>
+            <div class="scale-name">Kullanıcı</div>
+            <div class="scale-desc">Rehberlikle AI araçlarını kullanabiliyor, basit promptlar yazıyor, çıktıları doğrulayabiliyor</div>
+          </div>
+          <div class="scale-step">
+            <div class="scale-num">L3</div>
+            <div class="scale-name">Uygulayıcı</div>
+            <div class="scale-desc">Bağımsız olarak karmaşık görevlerde AI'yi kullanıyor, çıktı kalitesini optimize edebiliyor</div>
+          </div>
+          <div class="scale-step">
+            <div class="scale-num">L4</div>
+            <div class="scale-name">Uzman</div>
+            <div class="scale-desc">AI iş akışları tasarlıyor, ekibini yönlendiriyor, en iyi pratikleri kurumlaştırıyor</div>
+          </div>
+          <div class="scale-step">
+            <div class="scale-num">L5</div>
+            <div class="scale-name">Lider</div>
+            <div class="scale-desc">Strateji belirliyor, AI entegrasyon roadmap'i oluşturuyor, organizasyonel değişimi yönetiyor</div>
+          </div>
+        </div>
+        <p style="margin-top:16px;"><strong>Değerlendirme Kriterleri:</strong></p>
+        <ul class="styled-list">
+          <li>Bağımsız prompt geliştirme ve iterasyon yeteneği (gözlemlenebilir)</li>
+          <li>Çıktı doğrulama ve eleştirel değerlendirme davranışı</li>
+          <li>Etik kullanım kararlarında özerklik düzeyi</li>
+          <li>Başkalarına bilgi transferi ve mentorluk kapasitesi</li>
+          <li>Yeni AI yeteneklerini adaptasyon hızı</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-header" style="margin-top:56px;">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Temel Kavramlar — Hallucination, Bias ve Sınırlar</h2>
+    <span class="section-tag">Eleştirel Düşünce</span>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">Prompt + Sonuç</div>
+    <div class="prompt-block">
+      <div class="prompt-header">Kullanıcı Promptu</div>
+      <div class="prompt-text">AI modellerinin <span class="highlight">hallucination, bias ve bilgi sınırları</span> konularını yöneticilere sunacağım. <span class="quote">Korkutucu değil, pratik ve çözüm odaklı</span> bir anlatıyla her kavramı açıkla. Her birinde: ne olduğu, neden önemli, nasıl azaltılır.</div>
+    </div>
+    <div class="result-block">
+      <div class="result-header">Claude'un Yanıtı</div>
+      <div class="result-content">
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🌫️</div>
+            <h4>Hallucination</h4>
+            <p><strong>Ne:</strong> Modelin emin görünür ama yanlış bilgi üretmesi.<br><strong>Neden önemli:</strong> Doğrulanmadan kullanılan bilgi ciddi hataya yol açabilir.<br><strong>Çözüm:</strong> Kritik çıktılarda kaynak doğrulama, gerçek denetim adımı ekle.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">⚡</div>
+            <h4>Bias (Önyargı)</h4>
+            <p><strong>Ne:</strong> Eğitim verisindeki örüntülerin çıktılara yansıması.<br><strong>Neden önemli:</strong> İşe alım, kredi, içerik gibi alanlarda adaletsizliğe yol açabilir.<br><strong>Çözüm:</strong> Çeşitli test setleri, insan inceleme katmanı, düzenli audit.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">📅</div>
+            <h4>Bilgi Kesim Tarihi</h4>
+            <p><strong>Ne:</strong> Model belirli bir tarihten sonraki bilgiyi bilmez.<br><strong>Neden önemli:</strong> Güncel piyasa, regülasyon veya rakip verileri yanlış olabilir.<br><strong>Çözüm:</strong> RAG, web arama araçları, güncel veri entegrasyonu.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🎭</div>
+            <h4>Context Window</h4>
+            <p><strong>Ne:</strong> Modelin aynı anda işleyebileceği bilgi miktarının sınırlı olması.<br><strong>Neden önemli:</strong> Uzun belgelerde bağlam kaybolabilir, tutarsızlıklar çıkabilir.<br><strong>Çözüm:</strong> Chunking stratejileri, özetleme katmanları, verimli prompt tasarımı.</p>
+          </div>
+        </div>
+        <div class="pull-quote">"AI'nın sınırlarını bilmek, onu daha güvenli ve etkili kullanmak demektir — kullanmamak değil."</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    Anthropic <span>Academy</span>
+  </div>
+
+  <div class="verify-badge">
+    <div class="verify-icon">✓</div>
+    <div class="verify-text">
+      <strong>AI Fluency: Framework & Foundations</strong>
+      Sertifika tamamlandı · Proje kanıtı olarak hazırlandı
+    </div>
+  </div>
+
+  <div class="footer-meta">
+    Sertifika 02 / 13<br>
+    Anthropic Academy Müfredatı<br>
+    anthropic.com/academy
+  </div>
+</footer>
+
+</body>
+</html>
